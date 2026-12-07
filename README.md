@@ -1,27 +1,14 @@
-# Midnight — מצב כהה לכל אתר (Chrome, Manifest V3)
+# Midnight — Dark Mode for Any Website
 
-## התקנה
-1. חלצו את ה-ZIP לתיקייה קבועה (אל תמחקו אותה אחרי ההתקנה).
-2. היכנסו ל-`chrome://extensions` והפעילו **Developer mode** (פינה ימנית עליונה).
-3. לחצו **Load unpacked** ובחרו את התיקייה `midnight`.
-4. נעצו את האייקון בסרגל. קיצור מקלדת: `Alt+Shift+D` מפעיל או מכבה את התוסף באתר הנוכחי (אפשר לשנות ב-`chrome://extensions/shortcuts`).
+A Chrome extension (Manifest V3) that automatically detects whether a page needs dark mode. Light pages are darkened, and pages that are already dark are left untouched.
 
-## איך זה עובד
-| רכיב | מה הוא עושה |
-|---|---|
-| `filter: invert(1) hue-rotate(180deg)` על `<html>` | הופך את הבהירות ושומר על הגוונים (כחול נשאר כחול). הפילטר מחושב ב-GPU, ולכן עובד על כל עיצוב ועל תוכן שנוצר ב-JS בלי לנתח CSS |
-| היפוך חוזר למדיה | `img`, `video`, `canvas`, `embed`, `object`, `svg image` ו-div-ים עם תמונת רקע מקבלים היפוך נוסף, כך שהתמונות נשארות בצבעים המקוריים |
-| ניתוח תמונות חכם | כל תמונה מנותחת לפי thumbnail בגודל 24×24. לוגו כהה על רקע שקוף לא מקבל היפוך חוזר, כדי שיהיה בהיר וקריא. תמונות מדומיין אחר (cross-origin) נבדקות דרך ה-service worker, שעוקף CORS בזכות הרשאות ה-host |
-| זיהוי אתרים שכבר כהים | בודק את צבע הרקע של ה-canvas (html/body/color-scheme) ודוגם רשת של 9 נקודות במסך. כל פורמט צבע נתמך (oklch, lab, color-mix) כי הפענוח נעשה דרך canvas. הבדיקה רצה שוב כשהאתר מחליף ערכת נושא (class/data-theme על html/body), כשמצב התצוגה של מערכת ההפעלה משתנה, ובניווט SPA |
-| זיכרון לכל אתר | כשאתר מזוהה ככהה, התוצאה נשמרת. בביקור הבא הוא לא יהבהב |
-| Top layer | `<dialog>.showModal()` ו-popover לא מושפעים מפילטר על `<html>` (נבדק), ולכן הם מקבלים פילטר משלהם |
-| מסך מלא | אלמנט במסך מלא, למשל וידאו, מוצג כפי שהוא בלי שום פילטר |
-| Shadow DOM | סקריפט ב-MAIN world עוטף את `attachShadow` ומוסיף stylesheet שמונע על ידי CSS variables, כך שהוא עובד גם ב-shadow roots סגורים |
-| iframes | רק המסמך העליון מקבל פילטר. מסגרות פנימיות, גם מדומיין אחר, רק מבצעות היפוך חוזר למדיה, כדי שלא יהיה היפוך כפול. אם האתר העליון כבר כהה, כל iframe נבדק בנפרד |
-| אתרים מכובים | אתר שמוגדר "כבוי" מוחרג ברמת רישום הסקריפט (`excludeMatches`), כך ששום קוד לא מוזרק אליו |
+## Install
+1. Download or clone this repo.
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select the project folder.
 
-## מגבלות ידועות (של Chrome, לא של התוסף)
-- אין גישה לדפי `chrome://`, ל-Chrome Web Store ולמציג ה-PDF המובנה.
-- רשימות `<select>` נפתחות ותפריטים נייטיביים מצוירים על ידי מערכת ההפעלה.
-- היפוך עם hue-rotate משנה מעט את הגוונים. אפשר לתקן עם המחוונים, או לבחור "תמיד כהה" או "כבוי" לאתר ספציפי.
-- אתר בהיר עם באנר כהה גדול שממלא את כל המסך עלול להיות מזוהה ככהה. במקרה כזה בחרו "תמיד כהה".
+Shortcut: `Alt+Shift+D` toggles the current site.
+
+## Known limitations
+- Doesn't work on `chrome://` pages, the Chrome Web Store, or the built-in PDF viewer.
+- Native dropdowns and OS-drawn menus can't be darkened.
