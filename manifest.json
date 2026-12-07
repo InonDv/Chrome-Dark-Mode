@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Midnight — מצב כהה לכל אתר",
+  "short_name": "Midnight",
+  "version": "1.0.0",
+  "description": "מצב כהה חכם לכל אתר: מזהה אתרים שכבר כהים, משמר תמונות ווידאו, תומך ב-iframes, Shadow DOM ודיאלוגים.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Midnight — מצב כהה",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-site": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "הפעלה/כיבוי של מצב כהה לאתר הנוכחי"
+    }
+  }
+}
